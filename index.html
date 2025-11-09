@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>보일러 비교 - 현명한 선택을 위한 가이드</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #333;
+            max-width: 768px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 768px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero-section p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Boiler Card - 간소화 */
+        .boiler-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+            background: white;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+
+        .boiler-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .boiler-card .card-header {
+            background: linear-gradient(135deg, var(--secondary-color), #5dade2);
+            color: white;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+        }
+
+        .boiler-card .card-body {
+            padding: 16px;
+        }
+
+        .boiler-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .rating-large {
+            color: #f39c12;
+            font-size: 1.5rem;
+        }
+
+        .certification-badge {
+            display: inline-block;
+            background: var(--success-color);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            margin: 4px 0;
+        }
+
+        /* Detail Page - 슬라이드 업 */
+        .detail-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .detail-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .detail-page {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 768px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-out;
+            z-index: 1001;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+        }
+
+        .detail-page.active {
+            transform: translateY(0);
+        }
+
+        .detail-header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, var(--secondary-color), #5dade2);
+            color: white;
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .detail-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .detail-content {
+            padding: 20px;
+        }
+
+        .detail-section {
+            margin-bottom: 24px;
+        }
+
+        .detail-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .spec-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .spec-value {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .pros-box, .cons-box {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .pros-box h4 {
+            color: var(--success-color);
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .cons-box h4 {
+            color: var(--accent-color);
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .pros-box ul, .cons-box ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 0.9rem;
+        }
+
+        .pros-box li, .cons-box li {
+            margin-bottom: 8px;
+        }
+
+        .cost-breakdown {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cost-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 24px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .quick-info {
+            display: flex;
+            justify-content: space-around;
+            margin: 16px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .quick-info-item {
+            text-align: center;
+        }
+
+        .quick-info-label {
+            font-size: 0.75rem;
+            color: #666;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .quick-info-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Consultation Section */
+        .consultation-section {
+            background: #f8f9fa;
+            padding: 40px 0;
+        }
+
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .upload-area:hover {
+            border-color: var(--secondary-color);
+            background: #f0f8ff;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 250px;
+            margin-top: 16px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Installer Card */
+        .installer-card {
+            border-radius: 16px;
+            padding: 16px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 16px;
+        }
+
+        .rating {
+            color: #f39c12;
+            font-size: 0.9rem;
+        }
+
+        section {
+            padding: 32px 0;
+        }
+
+        @media (max-width: 768px) {
+            .detail-page {
+                max-height: 95vh;
+            }
+
+            .pros-cons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .spec-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--primary-color);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-thermometer-half"></i> 보일러 비교
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#comparison">비교하기</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#consultation">상담신청</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#installers">설치업체</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <h1><i class="bi bi-house-heart"></i> 보일러 종류별 비교</h1>
+            <p>객관적인 정보로 현명한 선택을 도와드립니다</p>
+        </div>
+    </div>
+
+    <!-- Comparison Section -->
+    <section id="comparison">
+        <div class="container">
+            <h2 class="section-title">보일러 종류 선택하기</h2>
+
+            <!-- 가스보일러 -->
+            <div class="boiler-card" onclick="showDetail('gas')">
+                <div class="card-header">
+                    <i class="bi bi-fire"></i> 가스보일러
+                </div>
+                <div class="card-body">
+                    <div class="boiler-summary">
+                        <div>
+                            <span class="certification-badge">
+                                <i class="bi bi-patch-check-fill"></i> KS 인증
+                            </span>
+                        </div>
+                        <div class="rating-large">★★★★☆</div>
+                    </div>
+                    <div class="quick-info">
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">초기비용</span>
+                            <span class="quick-info-value">중</span>
+                        </div>
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">운영비</span>
+                            <span class="quick-info-value">중</span>
+                        </div>
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">효율</span>
+                            <span class="quick-info-value">높음</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-primary w-100">
+                        <i class="bi bi-arrow-right-circle"></i> 자세히 보기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 전기보일러 -->
+            <div class="boiler-card" onclick="showDetail('electric')">
+                <div class="card-header">
+                    <i class="bi bi-lightning-charge"></i> 전기보일러
+                </div>
+                <div class="card-body">
+                    <div class="boiler-summary">
+                        <div>
+                            <span class="certification-badge">
+                                <i class="bi bi-patch-check-fill"></i> KC 인증
+                            </span>
+                        </div>
+                        <div class="rating-large">★★★☆☆</div>
+                    </div>
+                    <div class="quick-info">
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">초기비용</span>
+                            <span class="quick-info-value">저</span>
+                        </div>
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">운영비</span>
+                            <span class="quick-info-value">고</span>
+                        </div>
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">효율</span>
+                            <span class="quick-info-value">보통</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-primary w-100">
+                        <i class="bi bi-arrow-right-circle"></i> 자세히 보기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 히트펌프 -->
+            <div class="boiler-card" onclick="showDetail('heatpump')">
+                <div class="card-header">
+                    <i class="bi bi-wind"></i> 히트펌프
+                </div>
+                <div class="card-body">
+                    <div class="boiler-summary">
+                        <div>
+                            <span class="certification-badge">
+                                <i class="bi bi-patch-check-fill"></i> 에너지절약마크
+                            </span>
+                        </div>
+                        <div class="rating-large">★★★★★</div>
+                    </div>
+                    <div class="quick-info">
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">초기비용</span>
+                            <span class="quick-info-value">고</span>
+                        </div>
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">운영비</span>
+                            <span class="quick-info-value">저</span>
+                        </div>
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">효율</span>
+                            <span class="quick-info-value">최고</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-primary w-100">
+                        <i class="bi bi-arrow-right-circle"></i> 자세히 보기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 이온히팅보일러 -->
+            <div class="boiler-card" onclick="showDetail('ion')">
+                <div class="card-header">
+                    <i class="bi bi-battery-charging"></i> 이온히팅보일러
+                </div>
+                <div class="card-body">
+                    <div class="boiler-summary">
+                        <div>
+                            <span class="certification-badge">
+                                <i class="bi bi-award-fill"></i> KCL 인증
+                            </span>
+                        </div>
+                        <div class="rating-large">★★★★☆</div>
+                    </div>
+                    <div class="quick-info">
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">초기비용</span>
+                            <span class="quick-info-value">중</span>
+                        </div>
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">운영비</span>
+                            <span class="quick-info-value">중-저</span>
+                        </div>
+                        <div class="quick-info-item">
+                            <span class="quick-info-label">효율</span>
+                            <span class="quick-info-value">높음</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-primary w-100">
+                        <i class="bi bi-arrow-right-circle"></i> 자세히 보기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Overlay -->
+    <div class="detail-overlay" id="detailOverlay" onclick="closeDetail()"></div>
+
+    <!-- Detail Page -->
+    <div class="detail-page" id="detailPage">
+        <div class="detail-header">
+            <h2 id="detailTitle">보일러 상세정보</h2>
+            <button class="close-btn" onclick="closeDetail()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="detail-content" id="detailContent">
+            <!-- JavaScript로 동적으로 채워짐 -->
+        </div>
+    </div>
+
+    <!-- Consultation Section -->
+    <section id="consultation" class="consultation-section">
+        <div class="container">
+            <h2 class="section-title">무료 상담 신청</h2>
+            <p class="text-center text-muted mb-4">설치 위치 사진과 정보를 입력해주시면, 전문가가 최적의 보일러를 제안해드립니다.</p>
+
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body p-4">
+                    <form id="consultationForm">
+                        <!-- 사진 업로드 -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-camera"></i> 설치 위치 사진
+                            </label>
+                            <div class="upload-area" id="uploadArea">
+                                <i class="bi bi-cloud-upload" style="font-size: 2.5rem; color: #3498db;"></i>
+                                <p class="mt-2 mb-0">클릭하거나 파일을 드래그하여 업로드</p>
+                                <small class="text-muted">JPG, PNG (최대 5MB)</small>
+                                <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                            </div>
+                            <div id="preview"></div>
+                        </div>
+
+                        <!-- 평수 입력 -->
+                        <div class="mb-3">
+                            <label for="areaSize" class="form-label fw-bold">
+                                <i class="bi bi-rulers"></i> 난방 면적 (평수)
+                            </label>
+                            <input type="number" class="form-control" id="areaSize"
+                                   placeholder="예: 25" required min="1">
+                        </div>
+
+                        <!-- 건물 유형 -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-building"></i> 건물 유형
+                            </label>
+                            <select class="form-select" id="buildingType" required>
+                                <option value="">선택해주세요</option>
+                                <option value="apt">아파트</option>
+                                <option value="house">단독주택</option>
+                                <option value="villa">빌라/다세대</option>
+                                <option value="office">사무실/상가</option>
+                            </select>
+                        </div>
+
+                        <!-- 연락처 -->
+                        <div class="mb-3">
+                            <label for="contact" class="form-label fw-bold">
+                                <i class="bi bi-telephone"></i> 연락처
+                            </label>
+                            <input type="tel" class="form-control" id="contact"
+                                   placeholder="010-1234-5678" required>
+                        </div>
+
+                        <!-- 추가 요청사항 -->
+                        <div class="mb-3">
+                            <label for="notes" class="form-label fw-bold">
+                                <i class="bi bi-chat-left-text"></i> 추가 요청사항
+                            </label>
+                            <textarea class="form-control" id="notes" rows="3"
+                                      placeholder="궁금하신 점이나 특별히 고려해야 할 사항을 알려주세요."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send"></i> 상담 신청하기
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installers Section -->
+    <section id="installers">
+        <div class="container">
+            <h2 class="section-title">근처 설치업체</h2>
+
+            <div class="mb-4">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                    <input type="text" class="form-control" id="locationInput"
+                           placeholder="지역을 입력하세요 (예: 강남구, 분당구)">
+                    <button class="btn btn-primary" type="button" onclick="searchInstallers()">
+                        <i class="bi bi-search"></i> 검색
+                    </button>
+                </div>
+            </div>
+
+            <div id="installersList">
+                <!-- 샘플 설치업체 -->
+                <div class="installer-card">
+                    <h5 class="mb-2">
+                        <i class="bi bi-shop"></i> 따뜻한보일러
+                    </h5>
+                    <p class="text-muted mb-2">
+                        <i class="bi bi-geo-alt-fill"></i> 서울시 강남구
+                    </p>
+                    <p class="mb-2">
+                        <span class="rating">★★★★★</span>
+                        <small class="text-muted">(127개 리뷰)</small>
+                    </p>
+                    <p class="small mb-3">
+                        <span class="badge bg-primary">가스보일러</span>
+                        <span class="badge bg-primary">히트펌프</span>
+                        <span class="badge bg-primary">이온히팅</span>
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="tel:02-1234-5678" class="btn btn-outline-primary flex-fill">
+                            <i class="bi bi-telephone"></i> 전화
+                        </a>
+                        <button class="btn btn-primary flex-fill" onclick="requestQuote(this)">
+                            <i class="bi bi-envelope"></i> 견적 요청
+                        </button>
+                    </div>
+                </div>
+
+                <div class="installer-card">
+                    <h5 class="mb-2">
+                        <i class="bi bi-shop"></i> 안심설비
+                    </h5>
+                    <p class="text-muted mb-2">
+                        <i class="bi bi-geo-alt-fill"></i> 서울시 강남구
+                    </p>
+                    <p class="mb-2">
+                        <span class="rating">★★★★☆</span>
+                        <small class="text-muted">(83개 리뷰)</small>
+                    </p>
+                    <p class="small mb-3">
+                        <span class="badge bg-primary">전기보일러</span>
+                        <span class="badge bg-primary">가스보일러</span>
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="tel:02-2345-6789" class="btn btn-outline-primary flex-fill">
+                            <i class="bi bi-telephone"></i> 전화
+                        </a>
+                        <button class="btn btn-primary flex-fill" onclick="requestQuote(this)">
+                            <i class="bi bi-envelope"></i> 견적 요청
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="bi bi-thermometer-half"></i> 보일러 비교 - 현명한 선택을 위한 가이드
+            </p>
+            <p class="small text-muted mt-2">
+                객관적인 정보 제공을 통해 소비자의 현명한 선택을 돕습니다.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // 보일러 데이터
+        const boilerData = {
+            gas: {
+                title: '가스보일러',
+                icon: 'bi-fire',
+                certification: 'KS 인증',
+                rating: 4,
+                specs: {
+                    efficiency: '85-95%',
+                    initialCost: '200-400만원',
+                    monthlyCost: '15-20만원',
+                    lifespan: '10-15년',
+                    maintenance: '보통',
+                    eco: '보통'
+                },
+                pros: [
+                    '빠른 가열 속도',
+                    '광범위한 A/S 망',
+                    '안정적인 성능',
+                    '겨울철 즉시 온수 공급'
+                ],
+                cons: [
+                    '가스 배관 설치 필요',
+                    '연소 시 CO2 배출',
+                    '가스 요금 변동성',
+                    '정기적인 안전점검 필요'
+                ],
+                details: '가스를 연료로 사용하여 물을 가열하는 전통적인 방식입니다. 빠른 가열 속도와 안정적인 성능으로 국내에서 가장 많이 사용됩니다.',
+                certLink: null
+            },
+            electric: {
+                title: '전기보일러',
+                icon: 'bi-lightning-charge',
+                certification: 'KC 인증',
+                rating: 3,
+                specs: {
+                    efficiency: '95-99%',
+                    initialCost: '100-200만원',
+                    monthlyCost: '25-35만원',
+                    lifespan: '15-20년',
+                    maintenance: '쉬움',
+                    eco: '좋음'
+                },
+                pros: [
+                    '간편한 설치',
+                    '안전성 우수',
+                    '소음 거의 없음',
+                    '관리가 간단함'
+                ],
+                cons: [
+                    '높은 전기요금',
+                    '대용량 전력 필요',
+                    '누진세 부담',
+                    '난방 면적에 따라 비효율적'
+                ],
+                details: '전기를 이용해 물을 직접 가열하는 방식입니다. 설치가 간편하고 안전하지만, 전기 요금이 높은 편입니다.',
+                certLink: null
+            },
+            heatpump: {
+                title: '히트펌프',
+                icon: 'bi-wind',
+                certification: '에너지절약마크',
+                rating: 5,
+                specs: {
+                    efficiency: '300-400%',
+                    initialCost: '500-800만원',
+                    monthlyCost: '10-15만원',
+                    lifespan: '15-20년',
+                    maintenance: '보통',
+                    eco: '매우 좋음'
+                },
+                pros: [
+                    '최고 에너지 효율',
+                    '냉난방 겸용 가능',
+                    '친환경적',
+                    '장기적으로 경제적'
+                ],
+                cons: [
+                    '높은 초기 비용',
+                    '실외기 설치 필요',
+                    '추운 지역 효율 저하',
+                    '설치 공간 필요'
+                ],
+                details: '외부 공기의 열을 흡수하여 난방하는 친환경 방식입니다. 초기 비용은 높지만 장기적으로 가장 경제적입니다.',
+                certLink: null
+            },
+            ion: {
+                title: '이온히팅보일러',
+                icon: 'bi-battery-charging',
+                certification: 'KCL 공인 인증',
+                rating: 4,
+                specs: {
+                    efficiency: '98-99%',
+                    initialCost: '300-500만원',
+                    monthlyCost: '12-18만원',
+                    lifespan: '15-20년',
+                    maintenance: '쉬움',
+                    eco: '좋음'
+                },
+                pros: [
+                    '우수한 효율성',
+                    '빠른 가열 속도',
+                    '친환경 기술',
+                    '소음이 적음'
+                ],
+                cons: [
+                    '신기술로 A/S 제한적',
+                    '인지도 낮음',
+                    '설치 업체 제한적',
+                    '장기 신뢰성 검증 중'
+                ],
+                details: '이온화 기술을 이용한 최신 난방 방식입니다. 높은 효율과 빠른 가열이 장점이며, KCL 공인 인증을 받았습니다.',
+                certLink: 'data/KCL PoC test report_en.pdf',
+                testResults: {
+                    organization: 'KCL (한국건설생활환경시험연구원)',
+                    testNumber: 'CT22-077423E',
+                    testDate: '2022.08.09 ~ 2022.09.01',
+                    energySaving: '28.1%',
+                    ionHeating: '29.054 kWh/일',
+                    heatPump: '37.225 kWh/일',
+                    comparisonNote: '히트펌프 대비 에너지 소비량'
+                }
+            }
+        };
+
+        // 상세 페이지 표시
+        function showDetail(type) {
+            const data = boilerData[type];
+            const overlay = document.getElementById('detailOverlay');
+            const page = document.getElementById('detailPage');
+            const title = document.getElementById('detailTitle');
+            const content = document.getElementById('detailContent');
+
+            // 제목 설정
+            title.innerHTML = `<i class="${data.icon}"></i> ${data.title}`;
+
+            // 별점 생성
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                stars += i < data.rating ? '★' : '☆';
+            }
+
+            // 내용 생성
+            content.innerHTML = `
+                <div class="detail-section">
+                    <div class="text-center mb-3">
+                        <span class="certification-badge">
+                            <i class="bi bi-patch-check-fill"></i> ${data.certification}
+                        </span>
+                    </div>
+                    <div class="text-center mb-3">
+                        <span class="rating-large" style="font-size: 2rem; color: #f39c12;">${stars}</span>
+                    </div>
+                    <p class="text-muted">${data.details}</p>
+                    ${data.certLink ? `
+                    <div class="text-center mt-3">
+                        <a href="${data.certLink}" target="_blank" class="btn btn-outline-primary">
+                            <i class="bi bi-file-earmark-pdf"></i> 공인 인증서 보기
+                        </a>
+                    </div>
+                    ` : ''}
+                </div>
+
+                ${data.testResults ? `
+                <div class="detail-section">
+                    <h3><i class="bi bi-clipboard-data"></i> 공인 시험 결과</h3>
+                    <div style="background: linear-gradient(135deg, #e8f5e9, #f1f8e9); padding: 20px; border-radius: 12px; border-left: 4px solid var(--success-color);">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span style="color: #666; font-size: 0.9rem;">시험기관</span>
+                                <span style="font-weight: 600; color: var(--primary-color);">${data.testResults.organization}</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span style="color: #666; font-size: 0.9rem;">시험번호</span>
+                                <span style="font-weight: 600; color: var(--primary-color);">${data.testResults.testNumber}</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: #666; font-size: 0.9rem;">시험기간</span>
+                                <span style="font-weight: 600; color: var(--primary-color);">${data.testResults.testDate}</span>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 16px; border-radius: 8px; margin-top: 16px;">
+                            <div class="text-center mb-3">
+                                <div style="font-size: 0.85rem; color: #666; margin-bottom: 8px;">히트펌프 대비 에너지 절감율</div>
+                                <div style="font-size: 2.5rem; font-weight: 700; color: var(--success-color);">
+                                    ${data.testResults.energySaving} <span style="font-size: 1.2rem;">절감</span>
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;">
+                                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 0.75rem; color: #666; margin-bottom: 4px;">이온히팅 보일러</div>
+                                    <div style="font-size: 1.1rem; font-weight: 700; color: var(--secondary-color);">${data.testResults.ionHeating}</div>
+                                </div>
+                                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 0.75rem; color: #666; margin-bottom: 4px;">히트펌프</div>
+                                    <div style="font-size: 1.1rem; font-weight: 700; color: #999;">${data.testResults.heatPump}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <small style="color: #666;">
+                                <i class="bi bi-info-circle"></i>
+                                동일 조건(중형 기후환경챔버, 5°C 외기온도, 25°C 실내온도)에서 측정된 결과입니다.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                ` : ''}
+
+                <div class="detail-section">
+                    <h3><i class="bi bi-speedometer2"></i> 주요 사양</h3>
+                    <div class="spec-grid">
+                        <div class="spec-item">
+                            <span class="spec-label">에너지 효율</span>
+                            <div class="spec-value">${data.specs.efficiency}</div>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">초기 비용</span>
+                            <div class="spec-value">${data.specs.initialCost}</div>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">월 운영비</span>
+                            <div class="spec-value">${data.specs.monthlyCost}</div>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">수명</span>
+                            <div class="spec-value">${data.specs.lifespan}</div>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">유지보수</span>
+                            <div class="spec-value">${data.specs.maintenance}</div>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">친환경성</span>
+                            <div class="spec-value">${data.specs.eco}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3><i class="bi bi-list-check"></i> 장단점 분석</h3>
+                    <div class="pros-cons-grid">
+                        <div class="pros-box">
+                            <h4><i class="bi bi-check-circle-fill"></i> 장점</h4>
+                            <ul>
+                                ${data.pros.map(pro => `<li>${pro}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="cons-box">
+                            <h4><i class="bi bi-x-circle-fill"></i> 단점</h4>
+                            <ul>
+                                ${data.cons.map(con => `<li>${con}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3><i class="bi bi-calculator"></i> 30평 기준 예상 비용</h3>
+                    <div class="cost-breakdown">
+                        <div class="cost-item">
+                            <span>설치 비용</span>
+                            <span>${data.specs.initialCost}</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>월 운영비</span>
+                            <span>${data.specs.monthlyCost}</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>연간 운영비</span>
+                            <span>${parseInt(data.specs.monthlyCost) * 12}만원</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <button class="btn btn-primary" onclick="scrollToConsultation()">
+                        <i class="bi bi-chat-dots"></i> 이 보일러로 상담 신청하기
+                    </button>
+                </div>
+            `;
+
+            // 표시
+            overlay.classList.add('active');
+            page.classList.add('active');
+
+            // body 스크롤 막기
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 상세 페이지 닫기
+        function closeDetail() {
+            const overlay = document.getElementById('detailOverlay');
+            const page = document.getElementById('detailPage');
+
+            overlay.classList.remove('active');
+            page.classList.remove('active');
+
+            // body 스크롤 복구
+            document.body.style.overflow = '';
+        }
+
+        // 상담 섹션으로 스크롤
+        function scrollToConsultation() {
+            closeDetail();
+            setTimeout(() => {
+                document.getElementById('consultation').scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        }
+
+        // Photo Upload
+        const uploadArea = document.getElementById('uploadArea');
+        const photoInput = document.getElementById('photoInput');
+        const preview = document.getElementById('preview');
+
+        uploadArea.addEventListener('click', () => photoInput.click());
+
+        photoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) handleFile(file);
+        });
+
+        function handleFile(file) {
+            if (file.size > 5 * 1024 * 1024) {
+                alert('파일 크기는 5MB 이하여야 합니다.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                preview.innerHTML = `
+                    <img src="${e.target.result}" class="preview-image" alt="업로드된 이미지">
+                    <p class="text-center mt-2 text-success">
+                        <i class="bi bi-check-circle-fill"></i> 이미지가 업로드되었습니다.
+                    </p>
+                `;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Form Submission
+        document.getElementById('consultationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = {
+                areaSize: document.getElementById('areaSize').value,
+                buildingType: document.getElementById('buildingType').value,
+                contact: document.getElementById('contact').value,
+                notes: document.getElementById('notes').value
+            };
+
+            alert('상담 신청이 완료되었습니다!\n전문가가 곧 연락드리겠습니다.\n\n입력하신 정보:\n평수: ' +
+                  formData.areaSize + '평\n건물유형: ' +
+                  document.getElementById('buildingType').selectedOptions[0].text +
+                  '\n연락처: ' + formData.contact);
+
+            e.target.reset();
+            preview.innerHTML = '';
+        });
+
+        // Installer Search
+        function searchInstallers() {
+            const location = document.getElementById('locationInput').value;
+            if (location) {
+                alert('검색 기능은 실제 서비스에서 제공됩니다.\n\n검색 지역: ' + location);
+            } else {
+                alert('지역을 입력해주세요.');
+            }
+        }
+
+        // Quote Request
+        function requestQuote(btn) {
+            const installerName = btn.closest('.installer-card').querySelector('h5').textContent.trim();
+            alert(installerName + '에 견적 요청을 보냈습니다.\n곧 연락드릴 예정입니다.');
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
